@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>json-api-builder-cli-flat · v3 HTML Builder</title>
+    <link rel="stylesheet" href="../../styles/index.css">
+</head>
+
+<body>
+    <header class="topbar" style="border-bottom:2px solid #7c3aed;background:#f5f3ff;">
+        <div class="brand-group">
+            <a href="/frontend/" class="btn" style="text-decoration:none;">← Frontend</a>
+            <span class="brand">HTML Builder</span>
+            <span class="badge" style="background:#ede9fe;color:#6d28d9;">v3</span>
+        </div>
+        <div class="actions">
+            <select id="componentSelectId" class="btn" aria-label="Select component">
+                <option value="menu">menu · bs5 navbar</option>
+                <option value="table">table · bs5</option>
+                <option value="card">card · bs5</option>
+            </select>
+            <button id="generateHtmlBtnId" class="btn primary" type="button">Generate HTML</button>
+            <button id="saveHtmlBtnId" class="btn" type="button">Save to public/</button>
+            <a href="http://localhost:3001/" target="_blank" rel="noopener" class="btn" style="text-decoration:none;">Preview ↗</a>
+        </div>
+    </header>
+
+    <main class="workspace" style="grid-template-columns: 1fr 1fr;">
+        <section class="editor-pane" style="border-right: 1px solid #e2e8f0;">
+            <div class="status-bar">
+                <span>Input JSON spec</span>
+                <span id="htmlJsonStatusId">Edit JSON &amp; click Generate HTML</span>
+            </div>
+            <div id="jsonInputEditorId" class="editor" aria-label="JSON Input Editor"></div>
+            <footer class="right-footer">
+                <span>component.json</span>
+                <span>json</span>
+            </footer>
+        </section>
+
+        <section class="editor-pane">
+            <div class="status-bar">
+                <span>Generated HTML string</span>
+                <span id="htmlOutputStatusId">Ready</span>
+            </div>
+            <div id="htmlOutputEditorId" class="editor" aria-label="HTML Output Editor"></div>
+            <footer class="right-footer">
+                <span id="htmlTargetFileId">public/index.html</span>
+                <span>html</span>
+            </footer>
+        </section>
+    </main>
+
+    <footer class="bottom-footer">
+        <span>json-api-builder-cli-flat · v3 · frontend · html builder</span>
+        <span id="htmlBottomStatusId">BroadcastChannel: connected</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

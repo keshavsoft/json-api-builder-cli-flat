@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>json-api-builder-cli-flat · v2 Frontend</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: #f5f3ff;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .back {
+            margin-bottom: 1.5rem;
+            color: #6d28d9;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
+        p.sub { margin: 0 0 2rem; color: #64748b; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            width: 100%;
+            max-width: 560px;
+        }
+        .card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background: #ffffff;
+            border: 1px solid #ddd6fe;
+            border-top: 4px solid #7c3aed;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(109, 40, 217, 0.1);
+        }
+        .card h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+        .card p { margin: 0; color: #475569; font-size: 0.9rem; line-height: 1.45; }
+    </style>
+</head>
+
+<body>
+    <a class="back" href="/">← Main Menu</a>
+    <h1>Frontend</h1>
+    <p class="sub">v2 · Choose a frontend tool</p>
+
+    <main class="grid">
+        <a class="card" href="/frontend/dashboard/">
+            <h2>Dashboard</h2>
+            <p>Browse, create, edit, and delete files inside <code>public/</code>.</p>
+        </a>
+
+        <a class="card" href="/frontend/html/">
+            <h2>HTML Builder</h2>
+            <p>Generate clean HTML strings from JSON specs and save to <code>public/</code>.</p>
+        </a>
+    </main>
+</body>
+
+</html>

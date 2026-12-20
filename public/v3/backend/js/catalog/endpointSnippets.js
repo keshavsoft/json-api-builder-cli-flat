@@ -1,0 +1,140 @@
+export const ENDPOINT_SNIPPETS = [
+    {
+        id: "store.crud",
+        label: "Store · Full CRUD (GET/POST/PUT/DELETE)",
+        build: () => [
+            'import { Hono } from "hono";',
+            "",
+            "export default function routes(input = {}) {",
+            "    const routes = new Hono();",
+            '    const resource = input.dataStore.resource("items");',
+            "",
+            '    routes.get("/", async (c) => {',
+            "        const rows = await resource.readAll();",
+            "        return c.json(rows);",
+            "    });",
+            "",
+            '    routes.get("/:id", async (c) => {',
+            '        const row = await resource.readById(c.req.param("id"));',
+            '        return row ? c.json(row) : c.json({ error: "Not found" }, 404);',
+            "    });",
+            "",
+            '    routes.post("/", async (c) => {',
+            "        const body = await c.req.json();",
+            "        const created = await resource.append(body);",
+            "        return c.json(created, 201);",
+            "    });",
+            "",
+            '    routes.put("/:id", async (c) => {',
+            "        const body = await c.req.json();",
+            '        const updated = await resource.updateById(c.req.param("id"), body);',
+            '        return updated ? c.json(updated) : c.json({ error: "Not found" }, 404);',
+            "    });",
+            "",
+            '    routes.delete("/:id", async (c) => {',
+            '        const deleted = await resource.deleteById(c.req.param("id"));',
+            '        return deleted ? c.json({ ok: true, deleted }) : c.json({ error: "Not found" }, 404);',
+            "    });",
+            "",
+            "    return routes;",
+            "}"
+        ].join("\n")
+    },
+    {
+        id: "store.create",
+        label: "Store · Create (POST / → append)",
+        build: () => [
+            'import { Hono } from "hono";',
+            "",
+            "export default function routes(input = {}) {",
+            "    const routes = new Hono();",
+            '    const resource = input.dataStore.resource("items");',
+            "",
+            '    routes.post("/", async (c) => {',
+            "        const body = await c.req.json();",
+            "        const created = await resource.append(body);",
+            "        return c.json(created, 201);",
+            "    });",
+            "",
+            "    return routes;",
+            "}"
+        ].join("\n")
+    },
+    {
+        id: "store.readAll",
+        label: "Store · Read All (GET / → readAll)",
+        build: () => [
+            'import { Hono } from "hono";',
+            "",
+            "export default function routes(input = {}) {",
+            "    const routes = new Hono();",
+            '    const resource = input.dataStore.resource("items");',
+            "",
+            '    routes.get("/", async (c) => {',
+            "        const rows = await resource.readAll();",
+            "        return c.json(rows);",
+            "    });",
+            "",
+            "    return routes;",
+            "}"
+        ].join("\n")
+    },
+    {
+        id: "store.readById",
+        label: "Store · Read By ID (GET /:id → readById)",
+        build: () => [
+            'import { Hono } from "hono";',
+            "",
+            "export default function routes(input = {}) {",
+            "    const routes = new Hono();",
+            '    const resource = input.dataStore.resource("items");',
+            "",
+            '    routes.get("/:id", async (c) => {',
+            '        const row = await resource.readById(c.req.param("id"));',
+            '        return row ? c.json(row) : c.json({ error: "Not found" }, 404);',
+            "    });",
+            "",
+            "    return routes;",
+            "}"
+        ].join("\n")
+    },
+    {
+        id: "store.update",
+        label: "Store · Update (PUT /:id → updateById)",
+        build: () => [
+            'import { Hono } from "hono";',
+            "",
+            "export default function routes(input = {}) {",
+            "    const routes = new Hono();",
+            '    const resource = input.dataStore.resource("items");',
+            "",
+            '    routes.put("/:id", async (c) => {',
+            "        const body = await c.req.json();",
+            '        const updated = await resource.updateById(c.req.param("id"), body);',
+            '        return updated ? c.json(updated) : c.json({ error: "Not found" }, 404);',
+            "    });",
+            "",
+            "    return routes;",
+            "}"
+        ].join("\n")
+    },
+    {
+        id: "store.delete",
+        label: "Store · Delete (DELETE /:id → deleteById)",
+        build: () => [
+            'import { Hono } from "hono";',
+            "",
+            "export default function routes(input = {}) {",
+            "    const routes = new Hono();",
+            '    const resource = input.dataStore.resource("items");',
+            "",
+            '    routes.delete("/:id", async (c) => {',
+            '        const deleted = await resource.deleteById(c.req.param("id"));',
+            '        return deleted ? c.json({ ok: true, deleted }) : c.json({ error: "Not found" }, 404);',
+            "    });",
+            "",
+            "    return routes;",
+            "}"
+        ].join("\n")
+    }
+];

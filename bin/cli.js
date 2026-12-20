@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { startServer } from "../src/v1/index.js";
+import { startServer } from "../src/v3/index.js";
 
 function parsePort(argv) {
   const index = argv.findIndex((arg) => arg === "--port" || arg === "-p");
