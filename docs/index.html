@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON API Builder CLI Flat — Architecture</title>
+  <style>
+    body { max-width: 900px; margin: 48px auto; padding: 0 24px; color: #172033; font: 16px/1.65 system-ui, sans-serif; }
+    h1 { line-height: 1.15; }
+    code, pre { background: #f3f5f8; border-radius: 6px; }
+    code { padding: 2px 5px; }
+    pre { padding: 16px; overflow: auto; }
+    a { color: #155ac2; }
+  </style>
+</head>
+<body>
+  <h1>JSON API Builder CLI — Flat</h1>
+  <p>A native Node.js HTTP CLI that generates Hono application boilerplates from versioned Send Input ESTree templates and snippets.</p>
+  <h2>Architecture</h2>
+  <p>The CLI server uses native Node HTTP. The generated application uses Hono. These are separate runtime layers.</p>
+  <pre>routes → endpoints → middleware / services → implementation</pre>
+  <p>See <a href="architecture.md">the architecture guide</a> for the folder structure, request flow and all 19 HTTP routes.</p>
+</body>
+</html>
